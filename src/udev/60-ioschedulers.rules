@@ -1,0 +1,17 @@
+# NVME SSD. 
+# Kyber has some latency advantages over none at cost of some throughput
+# https://research.spec.org/icpe_proceedings/2024/proceedings/p154.pdf
+# CachyOS and PopOS both use kyber for NVME
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="nvme[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="kyber"
+
+# SATA SSD
+# PopOS and CachyOS disagree on if this should be kyber or mq-deadline. Use kyber for now
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="kyber"
+
+# HDD
+# CachyOS and PopOS both use bfq for HDDs
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+
+# SD
+# PopOS and CachyOS disagree on if this should be bfq or mq-deadline. Use bfq for now
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="mmcblk[0-9]*", ATTR{queue/scheduler}="bfq"
