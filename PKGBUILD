@@ -1,6 +1,6 @@
 pkgname=('tumrin-sysctl' 'tumrin-systemd' 'tumrin-udev' 'tumrin-zram')
-pkgver=20260701
-pkgrel=4
+pkgver=20260803
+pkgrel=1
 arch=('any')
 license=('GPL-3.0-or-later')
 pkgdesc='tumrin system tweaks'
