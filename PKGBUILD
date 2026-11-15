@@ -1,5 +1,5 @@
 pkgname=('tumrin-sysctl' 'tumrin-systemd' 'tumrin-udev' 'tumrin-zram')
-pkgver=20260803
+pkgver=20261115
 pkgrel=1
 arch=('any')
 license=('GPL-3.0-or-later')
